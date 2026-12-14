@@ -1,0 +1,9 @@
+2026-12-14 10:00:01 | INFO | AuthService | User login successful
+2026-12-14 10:00:04 | ERROR | TimeoutError | Database query exceeded 2000ms
+2026-12-14 10:00:07 | ERROR | ValidationError | Missing credit_score field in request
+2026-12-14 10:00:10 | INFO | ScoringModel | Predicted fraud probability 0.03
+2026-12-14 10:00:12 | ERROR | TimeoutError | Vector DB Qdrant timeout
+2026-12-14 10:00:15 | WARNING | RateLimiter | Client approaching 100 RPS
+2026-12-14 10:00:18 | ERROR | TimeoutError | Redis cache read timeout
+2026-12-14 10:00:22 | ERROR | ConnectionResetError | Upstream LLM gateway reset
+2026-12-14 10:00:25 | ERROR | ValidationError | Negative transaction_amount rejected
