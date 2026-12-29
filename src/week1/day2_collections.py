@@ -1,5 +1,7 @@
 """Day 2: Dictionaries, Sets, and Frequency Aggregation (FinTech & RecSys warm-up)."""
 
+from collections import Counter, defaultdict
+
 
 def count_word_frequencies(words: list[str]) -> dict[str, int]:
     """Count case-insensitive frequency of each non-empty word.
@@ -7,8 +9,12 @@ def count_word_frequencies(words: list[str]) -> dict[str, int]:
     Example:
         ["ML", "python", "ml", ""] -> {"ml": 2, "python": 1}
     """
-    # TODO (Day 2 - Task 1): Implement using dict or collections.Counter.
-    raise NotImplementedError("TODO: Implement count_word_frequencies")
+    non_empty = []
+    for word in words:
+        word = word.strip()
+        if word:
+            non_empty.append(word.lower())
+    return dict(Counter(non_empty))
 
 
 def find_common_purchases(user_a_items: list[str], user_b_items: list[str]) -> set[str]:
@@ -17,8 +23,8 @@ def find_common_purchases(user_a_items: list[str], user_b_items: list[str]) -> s
     In Recommendation Systems (RecSys), fast overlap calculation between user
     histories is the basis of collaborative filtering.
     """
-    # TODO (Day 2 - Task 2): Implement using Python set intersection.
-    raise NotImplementedError("TODO: Implement find_common_purchases")
+    unique = set(user_a_items) & set(user_b_items)
+    return unique
 
 
 def aggregate_transactions_by_category(
@@ -32,5 +38,7 @@ def aggregate_transactions_by_category(
     Returns:
         Dictionary mapping category -> total amount.
     """
-    # TODO (Day 2 - Task 3): Implement using dict.get() or collections.defaultdict.
-    raise NotImplementedError("TODO: Implement aggregate_transactions_by_category")
+    dictionary: defaultdict[str, float] = defaultdict(float)
+    for category, amount in transactions:
+        dictionary[category] += amount
+    return {category: round(total, 2) for category, total in dictionary.items()}
