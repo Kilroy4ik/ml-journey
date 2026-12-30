@@ -1,6 +1,6 @@
 """Day 3: Generators (yield) and Constant-Memory File Streaming."""
 
-from collections import Counter, defaultdict
+from collections import Counter
 from collections.abc import Iterator
 from pathlib import Path
 
