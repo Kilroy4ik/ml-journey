@@ -18,9 +18,12 @@ def retry[**P, R](max_attempts: int = 3) -> Callable[[Callable[P, R]], Callable[
     def decorator(func: Callable[P, R]) -> Callable[P, R]:
         @wraps(func)
         def wrapper(*args: P.args, **kwargs: P.kwargs) -> R:
-            # TODO (Day 4 - Task 1): Loop up to max_attempts times, call func(*args, **kwargs),
-            # catch Exception, and re-raise on the final attempt.
-            raise NotImplementedError("TODO: Implement @retry wrapper")
+            for attempt in range(max_attempts):
+                try:
+                    return func(*args, **kwargs)
+                except Exception:
+                    if attempt == max_attempts - 1:
+                        raise
 
         return wrapper
 
@@ -32,8 +35,8 @@ def require_non_empty_list[R](func: Callable[[list[float]], R]) -> Callable[[lis
 
     @wraps(func)
     def wrapper(values: list[float]) -> R:
-        # TODO (Day 4 - Task 2): Raise ValueError("Input list cannot be empty")
-        # when values is empty, otherwise return func(values).
-        raise NotImplementedError("TODO: Implement @require_non_empty_list")
+        if not values:
+            raise ValueError("Input list cannot be empty")
+        return func(values)
 
     return wrapper
